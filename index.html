@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Belajar Bahasa Arab bareng Ayah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* palette: petrol teal + marigold, parchment ground, rounded playful type for a kid's study page */
+  :root{
+    --bg:#F2EFE4;
+    --surface:#FFFFFF;
+    --ink:#262220;
+    --muted:#79706A;
+    --line:#E3DCC9;
+    --primary:#1F6F78;
+    --primary-ink:#0E3A3F;
+    --primary-soft:#DDEEEC;
+    --accent:#E2A33B;
+    --accent-ink:#5C3E0D;
+    --accent-soft:#FBEBCE;
+    --good:#3F8F5F;
+    --good-soft:#E3F3E8;
+    --bad:#C94F4F;
+    --bad-soft:#FBE7E7;
+    --shadow: 0 8px 20px rgba(38,34,32,0.08);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#1B2322;
+      --surface:#242F2D;
+      --ink:#F1ECE2;
+      --muted:#A7A095;
+      --line:#38423F;
+      --primary:#5FC3BE;
+      --primary-ink:#D7F3EF;
+      --primary-soft:#28403E;
+      --accent:#F0BB63;
+      --accent-ink:#3A2708;
+      --accent-soft:#3E331C;
+      --good:#6FCB8E;
+      --good-soft:#223A2B;
+      --bad:#E58787;
+      --bad-soft:#402525;
+      --shadow: 0 8px 24px rgba(0,0,0,0.35);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#1B2322;
+    --surface:#242F2D;
+    --ink:#F1ECE2;
+    --muted:#A7A095;
+    --line:#38423F;
+    --primary:#5FC3BE;
+    --primary-ink:#D7F3EF;
+    --primary-soft:#28403E;
+    --accent:#F0BB63;
+    --accent-ink:#3A2708;
+    --accent-soft:#3E331C;
+    --good:#6FCB8E;
+    --good-soft:#223A2B;
+    --bad:#E58787;
+    --bad-soft:#402525;
+    --shadow: 0 8px 24px rgba(0,0,0,0.35);
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Baloo 2",system-ui,sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .arabic{
+    font-family:"Noto Naskh Arabic","Baloo 2",serif;
+    direction:rtl;
+    unicode-bidi: isolate;
+  }
+  .wrap{
+    max-width:880px;
+    margin:0 auto;
+    padding:20px 16px 56px;
+  }
+  header.top{
+    text-align:center;
+    padding:22px 16px 8px;
+  }
+  header.top h1{
+    font-size:clamp(22px,5vw,32px);
+    margin:0 0 4px;
+    color:var(--primary-ink);
+    font-weight:800;
+    text-wrap:balance;
+  }
+  header.top p{
+    margin:0;
+    color:var(--muted);
+    font-size:15px;
+  }
+  nav.tabs{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    scroll-snap-type:x proximity;
+    padding:16px 16px 4px;
+    max-width:880px;
+    margin:0 auto;
+  }
+  nav.tabs::-webkit-scrollbar{display:none;}
+  .tab-btn{
+    scroll-snap-align:start;
+    flex:0 0 auto;
+    border:none;
+    background:var(--surface);
+    color:var(--muted);
+    font-family:inherit;
+    font-weight:700;
+    font-size:14px;
+    padding:10px 16px;
+    border-radius:999px;
+    box-shadow:var(--shadow);
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .tab-btn[aria-selected="true"]{
+    background:var(--primary);
+    color:#fff;
+  }
+  .panel{display:none;}
+  .panel.active{display:block;}
+  .card-section{
+    background:var(--surface);
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    padding:20px;
+    margin-bottom:18px;
+  }
+  .card-section h2{
+    margin:0 0 4px;
+    font-size:19px;
+    color:var(--primary-ink);
+  }
+  .card-section .hint{
+    margin:0 0 16px;
+    color:var(--muted);
+    font-size:14px;
+  }
+
+  /* flashcards */
+  .flash-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:12px;
+  }
+  .flash{
+    background:var(--primary-soft);
+    border:2px solid transparent;
+    border-radius:16px;
+    min-height:110px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    padding:12px 8px;
+    cursor:pointer;
+    text-align:center;
+    transition:transform .12s ease, background .15s ease;
+  }
+  .flash:active{transform:scale(.96);}
+  .flash.flipped{background:var(--accent-soft);}
+  .flash .ar{
+    font-size:26px;
+    color:var(--primary-ink);
+    line-height:1.3;
+  }
+  .flash.flipped .ar{display:none;}
+  .flash .idtext{
+    display:none;
+    font-weight:700;
+    color:var(--accent-ink);
+    font-size:15px;
+  }
+  .flash.flipped .idtext{display:block;}
+  .flash .opp{
+    display:none;
+    font-size:11px;
+    color:var(--muted);
+    font-weight:600;
+  }
+  .flash.flipped .opp{display:block;}
+  .flash .tapme{
+    font-size:11px;
+    color:var(--muted);
+  }
+  .flash.flipped .tapme{display:none;}
+
+  /* dialog */
+  .dialog-toolbar{
+    display:flex;
+    justify-content:flex-end;
+    margin-bottom:12px;
+  }
+  .toggle-all{
+    border:none;
+    background:var(--accent);
+    color:var(--accent-ink);
+    font-family:inherit;
+    font-weight:700;
+    font-size:13px;
+    padding:9px 14px;
+    border-radius:999px;
+    cursor:pointer;
+  }
+  .bubble-row{
+    display:flex;
+    margin-bottom:10px;
+  }
+  .bubble-row.left{justify-content:flex-start;}
+  .bubble-row.right{justify-content:flex-end;}
+  .bubble{
+    max-width:84%;
+    border-radius:16px;
+    padding:12px 14px;
+    box-shadow:var(--shadow);
+  }
+  .bubble-row.left .bubble{background:var(--primary-soft); border-bottom-left-radius:4px;}
+  .bubble-row.right .bubble{background:var(--accent-soft); border-bottom-right-radius:4px;}
+  .bubble .who{
+    font-size:11px;
+    font-weight:700;
+    color:var(--muted);
+    margin-bottom:4px;
+  }
+  .bubble .ar{
+    font-size:21px;
+    color:var(--ink);
+  }
+  .bubble .trans{
+    display:none;
+    margin-top:6px;
+    font-size:14px;
+    font-weight:600;
+    color:var(--primary-ink);
+    border-top:1px dashed var(--line);
+    padding-top:6px;
+  }
+  .bubble.show .trans{display:block;}
+  .bubble button.reveal{
+    margin-top:6px;
+    border:none;
+    background:transparent;
+    color:var(--primary);
+    font-family:inherit;
+    font-weight:700;
+    font-size:12px;
+    cursor:pointer;
+    padding:2px 0;
+    text-decoration:underline;
+  }
+
+  /* numbers */
+  .num-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(110px,1fr));
+    gap:12px;
+    margin-bottom:8px;
+  }
+  .num-card{
+    background:var(--primary-soft);
+    border-radius:16px;
+    padding:14px 8px;
+    text-align:center;
+    cursor:pointer;
+  }
+  .num-card .digit{
+    font-size:24px;
+    font-weight:800;
+    color:var(--primary-ink);
+    font-variant-numeric:tabular-nums;
+  }
+  .num-card .ar{
+    display:none;
+    font-size:19px;
+    margin-top:6px;
+    color:var(--accent-ink);
+  }
+  .num-card.flipped{background:var(--accent-soft);}
+  .num-card.flipped .ar{display:block;}
+
+  /* quiz (shared by number drill and final quiz) */
+  .quiz-box{
+    background:var(--primary-soft);
+    border-radius:16px;
+    padding:18px;
+    text-align:center;
+  }
+  .quiz-progress{
+    font-size:13px;
+    color:var(--muted);
+    font-weight:700;
+    margin-bottom:8px;
+  }
+  .quiz-question{
+    font-size:22px;
+    margin:4px 0 16px;
+    color:var(--ink);
+  }
+  .quiz-question.ar{font-size:30px;}
+  .quiz-choices{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .quiz-choice{
+    border:2px solid var(--line);
+    background:var(--surface);
+    border-radius:12px;
+    padding:12px 8px;
+    font-family:inherit;
+    font-size:16px;
+    font-weight:700;
+    color:var(--ink);
+    cursor:pointer;
+  }
+  .quiz-choice.ar{font-size:20px;}
+  .quiz-choice.correct{background:var(--good-soft); border-color:var(--good); color:var(--good);}
+  .quiz-choice.wrong{background:var(--bad-soft); border-color:var(--bad); color:var(--bad);}
+  .quiz-choice[disabled]{cursor:default;}
+  .quiz-footer{
+    margin-top:16px;
+    display:flex;
+    justify-content:center;
+    gap:10px;
+  }
+  .btn{
+    border:none;
+    background:var(--primary);
+    color:#fff;
+    font-family:inherit;
+    font-weight:700;
+    font-size:15px;
+    padding:11px 22px;
+    border-radius:999px;
+    cursor:pointer;
+  }
+  .btn.secondary{
+    background:var(--surface);
+    color:var(--primary);
+    border:2px solid var(--primary);
+  }
+  .score-pill{
+    display:inline-block;
+    background:var(--accent);
+    color:var(--accent-ink);
+    font-weight:800;
+    padding:6px 14px;
+    border-radius:999px;
+    font-size:14px;
+  }
+  .result-emoji{font-size:48px; margin-bottom:4px;}
+
+  @media (max-width:420px){
+    .quiz-choices{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>Belajar Bahasa Arab bareng Ayah</h1>
+  <p>Bab 3: Di Pasar &middot; Bab 4: Di Mana Muhammad? &mdash; buat persiapan ujian Arkha</p>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Bagian belajar">
+  <button class="tab-btn" data-tab="kosa-pasar" aria-selected="true">Kosakata Pasar</button>
+  <button class="tab-btn" data-tab="dialog-pasar" aria-selected="false">Dialog Pasar</button>
+  <button class="tab-btn" data-tab="angka" aria-selected="false">Angka</button>
+  <button class="tab-btn" data-tab="kosa-rutinitas" aria-selected="false">Kosakata Rutinitas</button>
+  <button class="tab-btn" data-tab="dialog-rutinitas" aria-selected="false">Dialog Rutinitas</button>
+  <button class="tab-btn" data-tab="kuis" aria-selected="false">Kuis Akhir</button>
+</nav>
+
+<div class="wrap">
+
+  <!-- KOSAKATA PASAR -->
+  <section class="panel active" id="panel-kosa-pasar">
+    <div class="card-section">
+      <h2>Kosakata Pasar</h2>
+      <p class="hint">Ketuk kartu untuk lihat artinya.</p>
+      <div class="flash-grid" id="grid-kosa-pasar"></div>
+    </div>
+  </section>
+
+  <!-- DIALOG PASAR -->
+  <section class="panel" id="panel-dialog-pasar">
+    <div class="card-section">
+      <h2>Dialog: Muhammad Belanja di Pasar</h2>
+      <p class="hint">Baca Arabnya dulu bareng Ayah, baru ketuk "Lihat arti" untuk cek.</p>
+      <div class="dialog-toolbar"><button class="toggle-all" data-target="dialog-pasar-list">Tampilkan Semua Arti</button></div>
+      <div id="dialog-pasar-list"></div>
+    </div>
+  </section>
+
+  <!-- ANGKA -->
+  <section class="panel" id="panel-angka">
+    <div class="card-section">
+      <h2>Angka Puluhan 20-100</h2>
+      <p class="hint">Ketuk kartu angka untuk lihat tulisan Arabnya.</p>
+      <div class="num-grid" id="grid-angka"></div>
+    </div>
+    <div class="card-section">
+      <h2>Latihan Angka</h2>
+      <p class="hint">Pilih tulisan Arab yang cocok dengan angkanya.</p>
+      <div id="angka-quiz"></div>
+    </div>
+  </section>
+
+  <!-- KOSAKATA RUTINITAS -->
+  <section class="panel" id="panel-kosa-rutinitas">
+    <div class="card-section">
+      <h2>Kosakata Rutinitas Muhammad</h2>
+      <p class="hint">Ketuk kartu untuk lihat artinya. Kalau ada "lawan kata", itu bakal sering keluar di soal!</p>
+      <div class="flash-grid" id="grid-kosa-rutinitas"></div>
+    </div>
+  </section>
+
+  <!-- DIALOG RUTINITAS -->
+  <section class="panel" id="panel-dialog-rutinitas">
+    <div class="card-section">
+      <h2>Dialog: Ayah dan Ibu Membicarakan Muhammad</h2>
+      <p class="hint">Baca Arabnya dulu bareng Ayah, baru ketuk "Lihat arti" untuk cek.</p>
+      <div class="dialog-toolbar"><button class="toggle-all" data-target="dialog-rutinitas-list">Tampilkan Semua Arti</button></div>
+      <div id="dialog-rutinitas-list"></div>
+    </div>
+  </section>
+
+  <!-- KUIS AKHIR -->
+  <section class="panel" id="panel-kuis">
+    <div class="card-section">
+      <h2>Kuis Akhir</h2>
+      <p class="hint">Campuran soal dari kedua bab. Jawab semua, lalu lihat skormu.</p>
+      <div id="final-quiz"></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------- tab switching ----------
+  var tabs = document.querySelectorAll(".tab-btn");
+  var panels = document.querySelectorAll(".panel");
+  tabs.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      tabs.forEach(function(b){ b.setAttribute("aria-selected","false"); });
+      panels.forEach(function(p){ p.classList.remove("active"); });
+      btn.setAttribute("aria-selected","true");
+      document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  // ---------- data ----------
+  var vocabPasar = [
+    {ar:"سُوق", id:"pasar"},
+    {ar:"كُرْسِيّ", id:"kursi"},
+    {ar:"كِتَاب", id:"buku"},
+    {ar:"حَقِيبَة", id:"tas"},
+    {ar:"طَاوِلَة", id:"meja"},
+    {ar:"قِيمَة", id:"harga / nilai"},
+    {ar:"رِيَال", id:"riyal (uang)"},
+    {ar:"فَقَطْ", id:"saja, hanya"},
+    {ar:"حَسَناً", id:"baiklah"}
+  ];
+
+  var vocabRutinitas = [
+    {ar:"يَسْتَيْقِظُ", id:"bangun tidur", opp:"lawan: يَنَامُ"},
+    {ar:"يَنَامُ", id:"tidur", opp:"lawan: يَسْتَيْقِظُ"},
+    {ar:"يَلْبَسُ", id:"memakai", opp:"lawan: يَخْلَعُ"},
+    {ar:"يَخْلَعُ", id:"melepas", opp:"lawan: يَلْبَسُ"},
+    {ar:"يَمْشِي", id:"berjalan"},
+    {ar:"يَجْرِي", id:"berlari"},
+    {ar:"مُبَكِّراً", id:"lebih awal / pagi-pagi"},
+    {ar:"مَلاَبِس", id:"pakaian"},
+    {ar:"النَّوْم", id:"tidur (kata benda)"},
+    {ar:"الصِّحَّة", id:"kesehatan"},
+    {ar:"جَيِّد", id:"bagus"},
+    {ar:"كِبَار", id:"orang dewasa", opp:"lawan: صِغَار"},
+    {ar:"صِغَار", id:"anak-anak / kecil", opp:"lawan: كِبَار"}
+  ];
+
+  var dialogPasar = [
+    {who:"Penjual", ar:"أَهْلاً بِكَ فِي سُوقِ القَرْيَةِ.", id:"Selamat datang di pasar desa.", side:"left"},
+    {who:"Muhammad", ar:"أُرِيدُ الكُرْسِيَّ وَالكِتَابَ.", id:"Saya mau kursi dan buku.", side:"right"},
+    {who:"Penjual", ar:"هَاتِ قِيمَةَ الكُرْسِيِّ.", id:"Bayarlah harga kursinya.", side:"left"},
+    {who:"Muhammad", ar:"هَذِهِ قِيمَةُ الكُرْسِيِّ، عَشَرَةٌ، عِشْرُونَ، ثَلاَثُونَ.", id:"Ini harga kursinya: sepuluh, dua puluh, tiga puluh.", side:"right"},
+    {who:"Penjual", ar:"بَقِيَ خَمْسُونَ، القِيمَةُ ثَمَانُونَ.", id:"Sisa lima puluh lagi, harganya delapan puluh.", side:"left"},
+    {who:"Muhammad", ar:"حَسَناً، هَذِهِ خَمْسُونَ.", id:"Baiklah, ini lima puluh.", side:"right"},
+    {who:"Penjual", ar:"بَقِيَتْ قِيمَةُ الكِتَابِ سِتُّونَ رِيَالاً.", id:"Sisa harga buku enam puluh riyal.", side:"left"},
+    {who:"Muhammad", ar:"هَذِهِ مِئَةٌ، بَقِيَ أَرْبَعُونَ.", id:"Ini seratus, sisanya empat puluh.", side:"right"},
+    {who:"Penjual", ar:"حَسَناً.", id:"Baik.", side:"left"},
+    {who:"Muhammad", ar:"كَمْ قِيمَةُ الحَقِيبَةِ؟", id:"Berapa harga tas?", side:"right"},
+    {who:"Penjual", ar:"قِيمَتُهَا سَبْعُونَ.", id:"Harganya tujuh puluh.", side:"left"},
+    {who:"Muhammad", ar:"وَكَمْ قِيمَةُ الطَّاوِلَةِ؟", id:"Dan berapa harga meja?", side:"right"},
+    {who:"Penjual", ar:"قِيمَتُهَا تِسْعُونَ، هَلْ تُرِيدُ الحَقِيبَةَ وَالطَّاوِلَةَ؟", id:"Harganya sembilan puluh. Apa kamu mau tas dan meja?", side:"left"},
+    {who:"Muhammad", ar:"لاَ، أُرِيدُ الكُرْسِيَّ وَالكِتَابَ فَقَطْ.", id:"Tidak, saya mau kursi dan buku saja.", side:"right"}
+  ];
+
+  var dialogRutinitas = [
+    {who:"Ayah", ar:"أَيْنَ ابْنِي مُحَمَّد؟", id:"Di mana anakku Muhammad?", side:"left"},
+    {who:"Ibu", ar:"اسْتَيْقَظَ وَخَرَجَ.", id:"Dia sudah bangun dan keluar.", side:"right"},
+    {who:"Ayah", ar:"مَتَى نَامَ؟", id:"Kapan dia tidur?", side:"left"},
+    {who:"Ibu", ar:"نَامَ مُبَكِّراً.", id:"Dia tidur lebih awal.", side:"right"},
+    {who:"Ayah", ar:"جَيِّدٌ، وَأَيْنَ ذَهَبَ؟", id:"Bagus. Dan ke mana dia pergi?", side:"left"},
+    {who:"Ibu", ar:"ذَهَبَ لِلجَرْيِ.", id:"Dia pergi untuk lari pagi.", side:"right"},
+    {who:"Ayah", ar:"وَمَاذَا لَبِسَ؟", id:"Dan apa yang dia pakai?", side:"left"},
+    {who:"Ibu", ar:"لَبِسَ مَلاَبِسَ الجَرْيِ.", id:"Dia memakai pakaian olahraga.", side:"right"},
+    {who:"Ayah", ar:"جَيِّدٌ.", id:"Bagus.", side:"left"},
+    {who:"Ibu", ar:"وَخَلَعَ مَلاَبِسَ النَّوْمِ.", id:"Dan dia melepas baju tidur.", side:"right"},
+    {who:"Ayah", ar:"الجَرْيُ جَيِّدٌ لِلصِّحَّةِ.", id:"Lari bagus untuk kesehatan.", side:"left"},
+    {who:"Ibu", ar:"وَالمَشْيُ جَيِّدٌ لِلصِّحَّةِ.", id:"Dan jalan kaki juga bagus untuk kesehatan.", side:"right"},
+    {who:"Ayah", ar:"جَيِّدٌ لِلكِبَارِ وَلِلصِّغَارِ.", id:"Bagus untuk orang dewasa dan anak-anak.", side:"left"}
+  ];
+
+  var numbers = [
+    {n:20, ar:"عِشْرُونَ"}, {n:30, ar:"ثَلاَثُونَ"}, {n:40, ar:"أَرْبَعُونَ"},
+    {n:50, ar:"خَمْسُونَ"}, {n:60, ar:"سِتُّونَ"}, {n:70, ar:"سَبْعُونَ"},
+    {n:80, ar:"ثَمَانُونَ"}, {n:90, ar:"تِسْعُونَ"}, {n:100, ar:"مِئَة"}
+  ];
+
+  var finalQuizData = [
+    {q:"Apa arti كُرْسِيّ ؟", ar:true, choices:["Kursi","Meja","Tas","Buku"], correct:0},
+    {q:"Apa arti حَقِيبَة ؟", ar:true, choices:["Tas","Kursi","Pasar","Harga"], correct:0},
+    {q:"50 dalam bahasa Arab?", choices:["خَمْسُونَ","أَرْبَعُونَ","سِتُّونَ","خَمْسَة"], choicesAr:true, correct:0},
+    {q:"80 dalam bahasa Arab?", choices:["ثَمَانُونَ","تِسْعُونَ","سَبْعُونَ","ثَمَانِية"], choicesAr:true, correct:0},
+    {q:"Kata tanya untuk 'berapa harga' adalah...?", choices:["كَمْ","أَيْنَ","مَتَى","مَاذَا"], choicesAr:true, correct:0},
+    {q:"Lawan kata dari يَسْتَيْقِظُ (bangun) adalah...?", choices:["يَنَامُ","يَلْبَسُ","يَمْشِي","يَجْرِي"], choicesAr:true, correct:0},
+    {q:"Lawan kata dari يَلْبَسُ (memakai) adalah...?", choices:["يَخْلَعُ","يَنَامُ","يَمْشِي","جَيِّد"], choicesAr:true, correct:0},
+    {q:"Apa arti كِبَار ؟", ar:true, choices:["Orang dewasa","Anak-anak","Kesehatan","Pakaian"], correct:0},
+    {q:"أَيْنَ artinya kata tanya...?", choices:["Di mana","Kapan","Apa","Berapa"], correct:0},
+    {q:"مَتَى artinya kata tanya...?", choices:["Kapan","Di mana","Apa","Apakah"], correct:0},
+    {q:"جَيِّدٌ لِلصِّحَّةِ artinya...?", choices:["Bagus untuk kesehatan","Bagus untuk makan","Jelek untuk tidur","Bagus untuk pasar"], correct:0},
+    {q:"Apa arti فَقَطْ ؟", ar:true, choices:["Saja / hanya","Dan","Atau","Tidak"], correct:0},
+    {q:"90 dalam bahasa Arab?", choices:["تِسْعُونَ","ثَمَانُونَ","مِئَة","سَبْعُونَ"], choicesAr:true, correct:0},
+    {q:"Apa arti طَاوِلَة ؟", ar:true, choices:["Meja","Kursi","Tas","Buku"], correct:0}
+  ];
+
+  // ---------- helpers ----------
+  function shuffle(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  // ---------- flashcards ----------
+  function renderFlash(containerId, data){
+    var grid = document.getElementById(containerId);
+    data.forEach(function(item){
+      var card = document.createElement("div");
+      card.className = "flash";
+      card.innerHTML =
+        '<div class="ar arabic">' + item.ar + '</div>' +
+        '<div class="idtext">' + item.id + '</div>' +
+        (item.opp ? '<div class="opp arabic">' + item.opp + '</div>' : '') +
+        '<div class="tapme">ketuk</div>';
+      card.addEventListener("click", function(){
+        card.classList.toggle("flipped");
+      });
+      grid.appendChild(card);
+    });
+  }
+  renderFlash("grid-kosa-pasar", vocabPasar);
+  renderFlash("grid-kosa-rutinitas", vocabRutinitas);
+
+  // ---------- dialogs ----------
+  function renderDialog(containerId, data){
+    var list = document.getElementById(containerId);
+    data.forEach(function(line){
+      var row = document.createElement("div");
+      row.className = "bubble-row " + line.side;
+      var bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.innerHTML =
+        '<div class="who">' + line.who + '</div>' +
+        '<div class="ar arabic">' + line.ar + '</div>' +
+        '<div class="trans">' + line.id + '</div>' +
+        '<button class="reveal">Lihat arti</button>';
+      var revealBtn = bubble.querySelector(".reveal");
+      revealBtn.addEventListener("click", function(){
+        bubble.classList.toggle("show");
+        revealBtn.textContent = bubble.classList.contains("show") ? "Sembunyikan arti" : "Lihat arti";
+      });
+      row.appendChild(bubble);
+      list.appendChild(row);
+    });
+  }
+  renderDialog("dialog-pasar-list", dialogPasar);
+  renderDialog("dialog-rutinitas-list", dialogRutinitas);
+
+  document.querySelectorAll(".toggle-all").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var target = document.getElementById(btn.dataset.target);
+      var bubbles = target.querySelectorAll(".bubble");
+      var anyHidden = Array.prototype.some.call(bubbles, function(b){ return !b.classList.contains("show"); });
+      bubbles.forEach(function(b){
+        b.classList.toggle("show", anyHidden);
+        var rb = b.querySelector(".reveal");
+        rb.textContent = anyHidden ? "Sembunyikan arti" : "Lihat arti";
+      });
+      btn.textContent = anyHidden ? "Sembunyikan Semua Arti" : "Tampilkan Semua Arti";
+    });
+  });
+
+  // ---------- numbers reference grid ----------
+  var numGrid = document.getElementById("grid-angka");
+  numbers.forEach(function(item){
+    var card = document.createElement("div");
+    card.className = "num-card";
+    card.innerHTML = '<div class="digit">' + item.n + '</div><div class="ar arabic">' + item.ar + '</div>';
+    card.addEventListener("click", function(){ card.classList.toggle("flipped"); });
+    numGrid.appendChild(card);
+  });
+
+  // ---------- generic quiz engine ----------
+  function buildQuiz(containerId, questions, opts){
+    opts = opts || {};
+    var container = document.getElementById(containerId);
+    var order = shuffle(questions.map(function(_, i){ return i; }));
+    var idx = 0;
+    var score = 0;
+
+    function render(){
+      container.innerHTML = "";
+      if (idx >= order.length){
+        renderResult();
+        return;
+      }
+      var q = questions[order[idx]];
+      var box = document.createElement("div");
+      box.className = "quiz-box";
+
+      var progress = document.createElement("div");
+      progress.className = "quiz-progress";
+      progress.textContent = "Soal " + (idx + 1) + " / " + order.length + "  ·  Skor: " + score;
+      box.appendChild(progress);
+
+      var qEl = document.createElement("div");
+      qEl.className = "quiz-question" + (q.ar || opts.questionIsArabic ? " arabic ar" : "");
+      qEl.textContent = (opts.prefix ? opts.prefix(q) : "") + q.q;
+      box.appendChild(qEl);
+
+      var choicesEl = document.createElement("div");
+      choicesEl.className = "quiz-choices";
+      var isArChoices = q.choicesAr || opts.choicesAreArabic;
+
+      var choiceOrder = shuffle(q.choices.map(function(_, i){ return i; }));
+      choiceOrder.forEach(function(ci){
+        var btn = document.createElement("button");
+        btn.className = "quiz-choice" + (isArChoices ? " arabic ar" : "");
+        btn.textContent = q.choices[ci];
+        btn.addEventListener("click", function(){
+          var buttons = choicesEl.querySelectorAll(".quiz-choice");
+          buttons.forEach(function(b){ b.disabled = true; });
+          if (ci === q.correct){
+            btn.classList.add("correct");
+            score++;
+          } else {
+            btn.classList.add("wrong");
+            buttons[choiceOrder.indexOf(q.correct)] && null;
+            Array.prototype.forEach.call(buttons, function(b, bi){
+              if (choiceOrder[bi] === q.correct) b.classList.add("correct");
+            });
+          }
+          var footer = document.createElement("div");
+          footer.className = "quiz-footer";
+          var nextBtn = document.createElement("button");
+          nextBtn.className = "btn";
+          nextBtn.textContent = (idx + 1 >= order.length) ? "Lihat Skor" : "Lanjut";
+          nextBtn.addEventListener("click", function(){
+            idx++;
+            render();
+          });
+          footer.appendChild(nextBtn);
+          box.appendChild(footer);
+        });
+        choicesEl.appendChild(btn);
+      });
+      box.appendChild(choicesEl);
+      container.appendChild(box);
+    }
+
+    function renderResult(){
+      var box = document.createElement("div");
+      box.className = "quiz-box";
+      var emoji = score === order.length ? "🏆" : (score >= order.length * 0.7 ? "🙂" : "💪");
+      box.innerHTML =
+        '<div class="result-emoji">' + emoji + '</div>' +
+        '<div class="quiz-question">Selesai!</div>' +
+        '<div class="score-pill">Skor: ' + score + ' / ' + order.length + '</div>';
+      var footer = document.createElement("div");
+      footer.className = "quiz-footer";
+      var retryBtn = document.createElement("button");
+      retryBtn.className = "btn";
+      retryBtn.textContent = "Ulangi";
+      retryBtn.addEventListener("click", function(){
+        order = shuffle(questions.map(function(_, i){ return i; }));
+        idx = 0;
+        score = 0;
+        render();
+      });
+      footer.appendChild(retryBtn);
+      box.appendChild(footer);
+      container.appendChild(box);
+    }
+
+    render();
+  }
+
+  // number drill: build question set from `numbers`
+  var numberQuizData = numbers.map(function(item){
+    var distractors = shuffle(numbers.filter(function(x){ return x.n !== item.n; })).slice(0, 3).map(function(x){ return x.ar; });
+    var choices = shuffle([item.ar].concat(distractors));
+    return {
+      q: String(item.n),
+      choices: choices,
+      choicesAr: true,
+      correct: choices.indexOf(item.ar)
+    };
+  });
+
+  buildQuiz("angka-quiz", numberQuizData, { questionIsArabic:false });
+  buildQuiz("final-quiz", finalQuizData, {});
+
+})();
+</script>
+</body>
+</html>
