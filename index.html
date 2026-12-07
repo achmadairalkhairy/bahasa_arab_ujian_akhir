@@ -3,70 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
-<title>Belajar Bahasa Arab bareng Ayah</title>
+<title>Belajar bahasa Arab bareng Umi dan Abi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  /* palette: petrol teal + marigold, parchment ground, rounded playful type for a kid's study page */
+  /* palette: Graphisoft Color Palette 2026 — teal/amber/lavender/blue, near-black CTAs */
   :root{
-    --bg:#F2EFE4;
+    --bg:#F5F4F0;
     --surface:#FFFFFF;
-    --ink:#262220;
-    --muted:#79706A;
-    --line:#E3DCC9;
-    --primary:#1F6F78;
-    --primary-ink:#0E3A3F;
-    --primary-soft:#DDEEEC;
-    --accent:#E2A33B;
-    --accent-ink:#5C3E0D;
-    --accent-soft:#FBEBCE;
+    --ink:#1A1A18;
+    --muted:#6B6A65;
+    --line:#E2E0D8;
+    --primary:#3A8FBD;
+    --primary-ink:#14415A;
+    --primary-soft:#E8F4F8;
+    --accent:#F5A623;
+    --accent-ink:#1A1A1A;
+    --lavender:#BF96C8;
+    --lavender-soft:#F3E8F6;
+    --deep-purple:#3D1A4A;
+    --blue:#2196C9;
     --good:#3F8F5F;
     --good-soft:#E3F3E8;
     --bad:#C94F4F;
     --bad-soft:#FBE7E7;
-    --shadow: 0 8px 20px rgba(38,34,32,0.08);
+    --shadow: 0 8px 20px rgba(26,26,24,0.08);
     color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --bg:#1B2322;
-      --surface:#242F2D;
-      --ink:#F1ECE2;
-      --muted:#A7A095;
-      --line:#38423F;
-      --primary:#5FC3BE;
-      --primary-ink:#D7F3EF;
-      --primary-soft:#28403E;
-      --accent:#F0BB63;
-      --accent-ink:#3A2708;
-      --accent-soft:#3E331C;
-      --good:#6FCB8E;
-      --good-soft:#223A2B;
-      --bad:#E58787;
-      --bad-soft:#402525;
-      --shadow: 0 8px 24px rgba(0,0,0,0.35);
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"]{
-    --bg:#1B2322;
-    --surface:#242F2D;
-    --ink:#F1ECE2;
-    --muted:#A7A095;
-    --line:#38423F;
-    --primary:#5FC3BE;
-    --primary-ink:#D7F3EF;
-    --primary-soft:#28403E;
-    --accent:#F0BB63;
-    --accent-ink:#3A2708;
-    --accent-soft:#3E331C;
-    --good:#6FCB8E;
-    --good-soft:#223A2B;
-    --bad:#E58787;
-    --bad-soft:#402525;
-    --shadow: 0 8px 24px rgba(0,0,0,0.35);
-    color-scheme: dark;
   }
 
   *{box-sizing:border-box;}
@@ -175,7 +138,11 @@
     transition:transform .12s ease, background .15s ease;
   }
   .flash:active{transform:scale(.96);}
-  .flash.flipped{background:var(--accent-soft);}
+  .flash.flipped{
+    background:var(--accent);
+    border-color:var(--accent-ink);
+    box-shadow:0 10px 22px rgba(245,166,35,0.45);
+  }
   .flash .ar{
     font-size:26px;
     color:var(--primary-ink);
@@ -184,16 +151,16 @@
   .flash.flipped .ar{display:none;}
   .flash .idtext{
     display:none;
-    font-weight:700;
+    font-weight:800;
     color:var(--accent-ink);
-    font-size:15px;
+    font-size:16px;
   }
   .flash.flipped .idtext{display:block;}
   .flash .opp{
     display:none;
-    font-size:11px;
-    color:var(--muted);
-    font-weight:600;
+    font-size:11.5px;
+    color:var(--deep-purple);
+    font-weight:700;
   }
   .flash.flipped .opp{display:block;}
   .flash .tapme{
@@ -232,7 +199,7 @@
     box-shadow:var(--shadow);
   }
   .bubble-row.left .bubble{background:var(--primary-soft); border-bottom-left-radius:4px;}
-  .bubble-row.right .bubble{background:var(--accent-soft); border-bottom-right-radius:4px;}
+  .bubble-row.right .bubble{background:var(--lavender-soft); border-bottom-right-radius:4px;}
   .bubble .who{
     font-size:11px;
     font-weight:700;
@@ -290,9 +257,13 @@
     display:none;
     font-size:19px;
     margin-top:6px;
-    color:var(--accent-ink);
+    color:#fff;
   }
-  .num-card.flipped{background:var(--accent-soft);}
+  .num-card.flipped{
+    background:var(--blue);
+    box-shadow:0 10px 22px rgba(33,150,201,0.4);
+  }
+  .num-card.flipped .digit{color:#fff;}
   .num-card.flipped .ar{display:block;}
 
   /* quiz (shared by number drill and final quiz) */
@@ -375,7 +346,7 @@
 <body>
 
 <header class="top">
-  <h1>Belajar Bahasa Arab bareng Ayah</h1>
+  <h1>Belajar bahasa Arab bareng Umi dan Abi</h1>
   <p>Bab 3: Di Pasar &middot; Bab 4: Di Mana Muhammad? &mdash; buat persiapan ujian Arkha</p>
 </header>
 
